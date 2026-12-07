@@ -136,6 +136,8 @@
     nav.menu { order:3; } nav.menu button { height:32px; }
     .live { order:4; }
     main { padding:16px 12px 40px; }
+    /* 아이폰은 16px 미만 입력칸을 누르면 화면을 확대해 오른쪽이 잘림 */
+    input, select, textarea, .paste textarea, textarea.memo { font-size:16px; }
     .tabs input[type=search] { margin-left:0; flex:1; min-width:140px; width:auto; }
     #out td.pcell { height:auto; } #out .pbody { position:static; max-height:90px; }
     .paste { grid-template-columns:1fr; }
