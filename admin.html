@@ -144,9 +144,9 @@
     #inq td { flex:0 0 100%; } #inq td.stampc { flex:1 1 0; } #inq td.st { flex:0 0 auto; } /* 상태 = 담당자 줄 오른쪽 끝 */
     #inq td:last-child:not(:first-child) { position:absolute; top:11px; right:16px; padding:0; }
     /* 이름·연락처·문의 내용·담당자 = 왼쪽에 항목 이름 */
-    #inq td.name, #inq td.phone, #inq td.msg, #inq td.stampc { display:flex; align-items:baseline; gap:8px; }
-    #inq td.name::before, #inq td.phone::before, #inq td.msg::before, #inq td.stampc::before { flex:0 0 56px; font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; }
-    #inq td.name::before { content:'이름'; } #inq td.phone::before { content:'연락처'; } #inq td.msg::before { content:'문의 내용'; } #inq td.stampc::before { content:'담당자'; }
+    #inq td.name, #inq td.phone, #inq td.cons, #inq td.msg, #inq td.stampc { display:flex; align-items:baseline; gap:8px; }
+    #inq td.name::before, #inq td.phone::before, #inq td.cons::before, #inq td.msg::before, #inq td.stampc::before { flex:0 0 56px; font-size:12px; font-weight:700; color:var(--muted); white-space:nowrap; }
+    #inq td.name::before { content:'이름'; } #inq td.phone::before { content:'연락처'; } #inq td.cons::before { content:'광고 수신'; } #inq td.msg::before { content:'문의 내용'; } #inq td.stampc::before { content:'담당자'; }
     .tabs input[type=search] { margin-left:0; flex:1; min-width:140px; width:auto; }
     #out td.pcell { height:auto; } #out .pbody { position:static; max-height:90px; }
     .paste { grid-template-columns:1fr; }
@@ -324,7 +324,7 @@ function renderList() {
       <td><span class="tp ${esc(t)}">${esc(TYPE[t] || t)}</span></td>
       <td class="name">${esc(r.name)}</td>
       <td class="phone"><a class="tel" href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ''))}">${esc(r.phone)}</a></td>
-      <td>${r.ad === true ? '<span class="cs yes">동의</span>' : '<span class="cs no">미동의</span>'}</td>
+      <td class="cons">${r.ad === true ? '<span class="cs yes">동의</span>' : '<span class="cs no">미동의</span>'}</td>
       <td class="msg">${esc(r.message) || '<span style="color:#8A9099">-</span>'}</td>
       <td class="stampc">${st !== '새 문의' && r.statusBy
         ? `<span class="stamp"><b>${esc(r.statusBy)}</b>${r.statusAt ? fmt(r.statusAt) : ''}</span>`
