@@ -138,6 +138,10 @@
     main { padding:16px 12px 40px; }
     /* 아이폰은 16px 미만 입력칸을 누르면 화면을 확대해 오른쪽이 잘림 */
     input, select, textarea, .paste textarea, textarea.memo { font-size:16px; }
+    td.stampc { text-align:left; }
+    /* 문의 관리 휴지통 = 접수 시각 줄 오른쪽 끝(빈 목록 안내 칸은 제외) */
+    #inq tr { position:relative; padding-bottom:10px; }
+    #inq td:last-child:not(:first-child) { position:absolute; top:11px; right:16px; padding:0; }
     .tabs input[type=search] { margin-left:0; flex:1; min-width:140px; width:auto; }
     #out td.pcell { height:auto; } #out .pbody { position:static; max-height:90px; }
     .paste { grid-template-columns:1fr; }
