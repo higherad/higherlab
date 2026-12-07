@@ -140,7 +140,8 @@
     input, select, textarea, .paste textarea, textarea.memo { font-size:16px; }
     td.stampc { text-align:left; }
     /* 문의 관리 휴지통 = 접수 시각 줄 오른쪽 끝(빈 목록 안내 칸은 제외) */
-    #inq tr { position:relative; padding-bottom:10px; }
+    #inq tr { position:relative; padding-bottom:10px; display:flex; flex-wrap:wrap; align-items:center; }
+    #inq td { flex:0 0 100%; } #inq td.stampc { flex:1 1 0; } #inq td.st { flex:0 0 auto; } /* 상태 = 담당자 줄 오른쪽 끝 */
     #inq td:last-child:not(:first-child) { position:absolute; top:11px; right:16px; padding:0; }
     /* 이름·연락처·문의 내용·담당자 = 왼쪽에 항목 이름 */
     #inq td.name, #inq td.phone, #inq td.msg, #inq td.stampc { display:flex; align-items:baseline; gap:8px; }
@@ -328,7 +329,7 @@ function renderList() {
       <td class="stampc">${st !== '새 문의' && r.statusBy
         ? `<span class="stamp"><b>${esc(r.statusBy)}</b>${r.statusAt ? fmt(r.statusAt) : ''}</span>`
         : '<span class="stamp">-</span>'}</td>
-      <td><select class="${cls}" data-act="status">${STATUS.map(s => `<option ${s[0] === st ? 'selected' : ''}>${s[0]}</option>`).join('')}</select></td>
+      <td class="st"><select class="${cls}" data-act="status">${STATUS.map(s => `<option ${s[0] === st ? 'selected' : ''}>${s[0]}</option>`).join('')}</select></td>
       <td><textarea class="memo" data-act="memo" maxlength="500" placeholder="메모">${esc(r.memo)}</textarea></td>
       <td><button type="button" class="odel" data-act="del" title="삭제" aria-label="삭제"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="pointer-events:none"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button></td>
     </tr>`;
