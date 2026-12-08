@@ -292,6 +292,7 @@
   .c-links .btn { width:100%; }
   .form { display:grid; gap:12px; background:#fff; color:var(--ink); border-radius:18px; padding:28px; }
   .form label { font-size:14px; font-weight:700; color:var(--ink-2); display:grid; gap:6px; }
+  .form .req { color:#E5484D; margin-left:3px; }
   .form input[type=text], .form input[type=tel], .form textarea { width:100%; border:1px solid var(--line); border-radius:10px; padding:12px 14px; font:inherit; font-size:16px; color:var(--ink); background:var(--bg); }
   .form input:focus, .form textarea:focus { outline:2px solid var(--green); outline-offset:-1px; background:#fff; }
   .form textarea { min-height:96px; resize:vertical; }
@@ -564,9 +565,9 @@
         </div>
       </div>
       <form class="form" id="inq" data-type="shop" novalidate>
-        <label>이름<input type="text" name="name" maxlength="40" autocomplete="name" required></label>
-        <label>연락처<input type="tel" name="phone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" required></label>
-        <label>문의 내용<textarea name="message" maxlength="1000" required placeholder="상품 URL, 키워드 등"></textarea></label>
+        <label><span>이름<span class="req" aria-hidden="true">*</span></span><input type="text" name="name" maxlength="40" autocomplete="name" required></label>
+        <label><span>연락처<span class="req" aria-hidden="true">*</span></span><input type="tel" name="phone" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" required></label>
+        <label><span>문의 내용<span class="req" aria-hidden="true">*</span></span><textarea name="message" maxlength="1000" required placeholder="상품 URL, 키워드 등"></textarea></label>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="agrees">
           <div class="agree-row">
