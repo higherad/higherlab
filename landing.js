@@ -46,23 +46,27 @@
     doc.hidden = !open; b.textContent = open ? '접기' : '더보기'; b.setAttribute('aria-expanded', open);
   });
   const say = (t, ok) => { msg.textContent = t; msg.className = 'msg ' + (ok ? 'ok' : 'err'); };
+  // 봇 의심 판정용 — 버리지 않고 '봇 의심' 상태로 저장(admin에서 따로 봄)
+  const opened = Date.now(); let touched = false;
+  ['pointerdown', 'keydown', 'touchstart'].forEach(t => inq.addEventListener(t, e => { if (e.isTrusted) touched = true; }, { capture: true, passive: true }));
   inq.onsubmit = async e => {
     e.preventDefault();
     const f = new FormData(inq);
-    if (f.get('website')) return; // 봇 차단용 숨은 칸
     const name = f.get('name').trim(), phone = f.get('phone').trim(), message = f.get('message').trim();
+    const bot = [f.get('website') && '숨은 칸 입력', Date.now() - opened < 3000 && '3초 안에 제출', !touched && '사람 입력 없음'].filter(Boolean).join(', ');
     if (!name) return say('이름을 입력해 주세요.');
     if (!/^[0-9+\-() ]{9,20}$/.test(phone) || phone.replace(/\D/g, '').length < 9) return say('연락처를 확인해 주세요.');
+    if (!message) return say('문의 내용을 입력해 주세요.');
     if (!f.get('agree')) return say('(필수) 개인정보 수집·이용에 동의해 주세요.');
     btn.disabled = true;   // 전송 중 두 번 눌러 중복 접수되지 않게
     try {
       const res = await fetch(window.HIGHER_FIREBASE.databaseURL + '/inquiry.json', {
         method: 'POST',
-        body: JSON.stringify({ type: inq.dataset.type, name, phone, message, ad: !!f.get('ad'), status: '새 문의', ts: { '.sv': 'timestamp' } }),
+        body: JSON.stringify({ type: inq.dataset.type, name, phone, message, ad: !!f.get('ad'), status: bot ? '봇 의심' : '새 문의', ...(bot && { bot }), ts: { '.sv': 'timestamp' } }),
       });
       if (!res.ok) throw new Error(res.status);
-      // 텔레그램 Hi_Key_Bot '문의 접수' 알림 — 봇이 RTDB에서 새 문의를 직접 읽음(실패해도 매시 보충)
-      fetch('https://naver-keyword-bot-938928195180.asia-northeast3.run.app/inquiry-alert', { method: 'POST', keepalive: true }).catch(() => {});
+      // 텔레그램 Hi_Key_Bot '문의 접수' 알림 — 봇이 RTDB에서 새 문의를 직접 읽음(실패해도 매시 보충, 봇 의심은 안 알림)
+      if (!bot) fetch('https://naver-keyword-bot-938928195180.asia-northeast3.run.app/inquiry-alert', { method: 'POST', keepalive: true }).catch(() => {});
       gtag('event', 'generate_lead', { page });
       inq.reset(); say('문의가 접수되었습니다. 빠르게 연락드리겠습니다.', true);
     } catch (err) {
