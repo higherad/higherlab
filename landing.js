@@ -42,7 +42,7 @@
   const inq = $('inq'); if (!inq) return;
   const msg = $('inqMsg'), btn = inq.querySelector('button[type=submit]');
   const TS_KEY = '0x4AAAAAAGlg3As5dlYNsoph';   // Cloudflare Turnstile 사이트 키(공개값), 비밀 키는 봇 env TURNSTILE_SECRET
-  btn.insertAdjacentHTML('beforebegin', `<div class="cf-turnstile" data-sitekey="${TS_KEY}" data-language="ko" style="display:flex;justify-content:center"></div>`);
+  btn.insertAdjacentHTML('beforebegin', `<div class="cf-turnstile" data-sitekey="${TS_KEY}" data-language="ko" data-appearance="interaction-only" style="display:flex;justify-content:center"></div>`);
   document.head.append(Object.assign(document.createElement('script'), { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js', async: true }));
   inq.querySelectorAll('.more-btn').forEach(b => b.onclick = () => {
     const doc = b.parentElement.nextElementSibling, open = doc.hidden;
