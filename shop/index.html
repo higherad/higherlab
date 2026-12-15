@@ -118,8 +118,7 @@
   .chips .on { background:#E8F9EF; border-color:#BEEBD1; color:#02A84C; font-weight:700; }
   .sort { display:flex; justify-content:space-between; padding:0 16px 6px; font-size:11px; color:#8A9099; }
   .item { display:flex; gap:10px; margin:0 10px; padding:10px 6px; border-bottom:1px solid #F0F2F4; position:relative; }
-  .item .th { width:62px; height:62px; border-radius:10px; flex:none; }
-  .item .th { background:#F4EBDD center / cover no-repeat; }
+  .item .th { width:62px; height:62px; border-radius:10px; flex:none; background:#F4EBDD center / cover no-repeat; }
   .item .tx { min-width:0; }
   .item .tt { font-size:11.5px; font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
   .item .pr { font-weight:800; font-size:13px; margin-top:3px; } .item .pr em { font-style:normal; color:#E5484D; margin-right:4px; }
@@ -708,12 +707,13 @@ document.getElementById('cases').innerHTML = rows.map((c, i) => `
   </button>`).join('');
 document.getElementById('cases').addEventListener('click', e => {
   const b = e.target.closest('.case'); if (!b) return;
-  showFeat(+b.dataset.i);
+  const i = +b.dataset.i;
+  showFeat(i);
   const feat = document.getElementById('feat');
   if (feat.offsetParent) { feat.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
   // 모바일: 위 큰 그래프는 숨겨져 있으므로 아래에서 올라오는 창으로 보여 줌(휴대폰 폭에 맞춘 크기로 다시 그림)
   const sheet = document.getElementById('sheet');
-  document.getElementById('sheetBody').innerHTML = featHTML(rows[+b.dataset.i], 360, 260, false);
+  document.getElementById('sheetBody').innerHTML = featHTML(rows[i], 360, 260, false);
   sheet.showModal();
 });
 document.getElementById('sheet').addEventListener('click', e => {

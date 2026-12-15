@@ -117,9 +117,8 @@
   /* 모바일 = 네이버 지도 앱처럼 위 지도 + 아래 목록 */
   @media (max-width:860px) {
     .nmap { grid-template-columns:1fr; grid-template-rows:auto auto; height:auto; margin:44px 16px 0; }
-    .mapv { aspect-ratio:680 / 600; }
+    .mapv { aspect-ratio:680 / 600; order:-1; }
     .rail { display:none; }
-    .mapv { order:-1; }
     .panel { border-right:0; }
     .pitem .ph i { width:33%; height:64px; }
     .plist .pitem:nth-child(n+4) { display:none; }
@@ -665,17 +664,16 @@ const $ = id => document.getElementById(id);
 // ── 순위 재생: 음식점 사례를 하루씩. 6칸 = 1~5위 + 우리 가게(5위 밖이면 맨 아래 칸에 그날 순위)
 // r = 순위 밖(null)에서 1위까지 2주 홍보용 연출(실측 아님), 화면에 키워드는 안 보임
 (() => {
-  const c = { c: '음식점' }, r = [null, 96, 74, 58, 61, 42, 29, 18, 12, 8, 5, 4, 2, 1], ROW = 62;
+  const r = [null, 96, 74, 58, 61, 42, 29, 18, 12, 8, 5, 4, 2, 1], ROW = 62;
   const others = ['한옥마루 국밥', '돈화정 보쌈', '골목집 칼국수', '익선 파스타바', '종묘 순댓국', '낙원 냉면', '피맛골 전집', '청계 닭한마리'];
   // 날마다 다른 가게 순위(others 번호, 위부터 6곳) — 서로 오가고 새 가게가 들고 남. 마지막 날은 대문 지도(2 한옥마루·3 돈화정·4 골목집)와 같게
   const ORDER = ['504163', '540136', '450612', '405216', '042571', '024715', '042173', '401237', '041325', '014235', '012435', '012345', '012435', '012435'];
   console.assert(ORDER.length === r.length, '순위 재생: ORDER와 r 날짜 수가 다름');
-  $('rpSub').textContent = `${CAT_NAME[c.c]} 키워드에서 날마다 측정한 순위입니다. ${r.length}일 동안의 변화를 재생해 보세요.`;
+  $('rpSub').textContent = `${CAT_NAME.음식점} 키워드에서 날마다 측정한 순위입니다. ${r.length}일 동안의 변화를 재생해 보세요.`;
   $('slots').innerHTML = `<div class="gap" id="gap">· · ·</div>` +
     others.map((n, i) => `<div class="slot" data-o="${i}"><span class="n"></span><span class="nm">${n}</span><span class="bar2"></span></div>`).join('') +
     `<div class="slot me"><span class="n"></span><span class="nm">우리 가게</span><span class="bar2"></span></div>`;
   const rng = $('rpRange'); rng.max = r.length - 1;
-  // 6번째 칸은 우리 가게가 6위 밖일 때만 점선 아래로 띄움
   function show(d) {
     const rank = r[d] ?? 99, mePos = Math.min(rank, 6) - 1;   // 6위 이하·순위 밖이면 맨 아래 칸
     // 6번째 칸은 우리 가게가 6위 밖일 때만 점선 아래로 띄움
